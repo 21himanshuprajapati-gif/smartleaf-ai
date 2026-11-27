@@ -53,10 +53,10 @@ export default function Scanner() {
     const rec = { id: crypto.randomUUID(), date: new Date().toISOString(), thumb: await thumb(file).catch(() => '') }
     try {
       const r = await predict(file); setRes(r)
-      setHist(h => [{ ...rec, status: 'success', result: r }, ...h].slice(0, 50))
+      setHist(h => [{ ...rec, status: 'success' as const, result: r }, ...h].slice(0, 50))
     } catch (e) {
       const a = e instanceof ApiError ? e : new ApiError('Unexpected error.', 'server'); setErr(a)
-      if (a.kind === 'network') setHist(h => [{ ...rec, status: 'error', error: a.message }, ...h].slice(0, 50))
+      if (a.kind === 'network') setHist(h => [{ ...rec, status: 'error' as const, error: a.message }, ...h].slice(0, 50))
     } finally { setBusy(false) }
   }
 
